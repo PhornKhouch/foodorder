@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Payment — Culinara</title>
+
+  <!-- Fonts & icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- Shared styles + page styles -->
+  <link rel="stylesheet" href="../style/style.css">
+  <link rel="stylesheet" href="../style/payment.css">
+</head>
+<body class="checkout-page">
+
+  <!-- ================= CHECKOUT HEADER ================= -->
+  <header class="checkout-header">
+    <div class="container checkout-header__inner">
+      <a href="cart.html" class="back-btn" aria-label="Back to cart">
+        <i class="fa-solid fa-arrow-left"></i>
+      </a>
+      <a href="../../index.html" class="logo">Culinara</a>
+
+      <!-- Checkout steps -->
+      <nav class="steps" aria-label="Checkout steps">
+        <a href="cart.html" class="steps__item">Step 1: Details</a>
+        <i class="fa-solid fa-chevron-right steps__sep" aria-hidden="true"></i>
+        <span class="steps__item steps__item--active" id="step-payment" aria-current="step">Step 2: Payment</span>
+        <i class="fa-solid fa-chevron-right steps__sep" aria-hidden="true"></i>
+        <span class="steps__item" id="step-confirm">Step 3: Confirmation</span>
+      </nav>
+
+      <span class="lock-badge" aria-label="Secure checkout">
+        <i class="fa-solid fa-lock"></i>
+      </span>
+    </div>
+  </header>
+
+  <main class="container payment">
+
+    <!-- ================= PAYMENT FORM ================= -->
+    <form class="pay-card" id="payment-form" action="#">
+      <div class="pay-card__head">
+        <h1 class="pay-card__title">Payment Method</h1>
+        <span class="secure-tag">
+          <i class="fa-solid fa-shield-halved"></i> Secure SSL
+        </span>
+      </div>
+
+      <!-- Method (radio card, CSS only) -->
+      <fieldset class="methods">
+        <legend class="visually-hidden">Choose a payment method</legend>
+        <label class="method">
+          <input type="radio" name="method" value="card" checked>
+          <span class="method__box">
+            <i class="fa-regular fa-credit-card"></i>
+            Credit or Debit Card
+          </span>
+        </label>
+      </fieldset>
+
+      <!-- Cardholder name -->
+      <div class="field">
+        <label for="card-name" class="field__label">Cardholder Name</label>
+        <input type="text" id="card-name" name="card-name" class="field__input"
+               placeholder="John Doe" autocomplete="cc-name" required>
+      </div>
+
+      <!-- Card number -->
+      <div class="field">
+        <label for="card-number" class="field__label">Card Number</label>
+        <div class="field__wrap">
+          <input type="text" id="card-number" name="card-number" class="field__input"
+                 placeholder="0000 0000 0000 0000" inputmode="numeric" autocomplete="cc-number"
+                 maxlength="19" required>
+          <span class="card-brands" aria-hidden="true">
+            <i class="fa-brands fa-cc-mastercard card-brands__mc"></i>
+            <i class="fa-brands fa-cc-visa card-brands__visa"></i>
+          </span>
+        </div>
+      </div>
+
+      <!-- Expiry + CVV -->
+      <div class="field-row">
+        <div class="field">
+          <label for="card-expiry" class="field__label">Expiry Date</label>
+          <input type="text" id="card-expiry" name="card-expiry" class="field__input"
+                 placeholder="MM/YY" inputmode="numeric" autocomplete="cc-exp" maxlength="5" required>
+        </div>
+
+        <div class="field">
+          <label for="card-cvv" class="field__label">CVV</label>
+          <div class="field__wrap">
+            <input type="password" id="card-cvv" name="card-cvv" class="field__input"
+                   placeholder="***" inputmode="numeric" autocomplete="cc-csc" maxlength="4" required>
+            <span class="field__hint" title="3 or 4 digits on the back of your card">
+              <i class="fa-regular fa-circle-question"></i>
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Save card toggle (checkbox, CSS only) -->
+      <label class="toggle">
+        <input type="checkbox" name="save-card" checked>
+        <span class="toggle__track"><span class="toggle__thumb"></span></span>
+        Save card for future payments
+      </label>
+
+      <button type="submit" class="btn btn--primary pay-btn">
+        Pay <span id="pay-amount">$0.00</span> <i class="fa-solid fa-arrow-right"></i>
+      </button>
+    </form>
+
+    <!-- ================= PAYMENT SUCCESS (shown by payment.js after Pay) ================= -->
+    <section class="pay-card pay-success" id="pay-success" hidden>
+      <span class="pay-success__icon"><i class="fa-solid fa-check"></i></span>
+      <h1 class="pay-card__title">Payment Successful</h1>
+      <p class="pay-success__text">
+        Thank you! Your order <strong id="order-number">#CU000000</strong> is confirmed
+        and the kitchen is already preparing it.
+      </p>
+
+      <div class="pay-success__paid">
+        <span>Amount paid</span>
+        <strong id="paid-amount">$0.00</strong>
+      </div>
+
+      <div class="pay-success__actions">
+        <a href="explore.html" class="btn btn--primary">Order more food</a>
+        <a href="../../index.html" class="btn pay-success__home">Back to home</a>
+      </div>
+    </section>
+
+    <!-- ================= ORDER SUMMARY ================= -->
+    <aside class="order-side" aria-labelledby="summary-title">
+      <div class="order-card">
+        <div class="order-card__head">
+          <h2 id="summary-title" class="order-card__title">Order Summary</h2>
+          <p class="order-card__from" id="order-meta"></p>
+        </div>
+
+        <!-- Items - filled by payment.js from localStorage -->
+        <ul class="order-items"></ul>
+
+        <!-- Price breakdown - filled by payment.js -->
+        <dl class="order-rows">
+          <div class="order-row">
+            <dt>Subtotal</dt>
+            <dd id="subtotal">$0.00</dd>
+          </div>
+          <div class="order-row">
+            <dt>Delivery Fee</dt>
+            <dd id="delivery-fee">$0.00</dd>
+          </div>
+          <div class="order-row">
+            <dt>Taxes &amp; Fees</dt>
+            <dd id="service-fee">$0.00</dd>
+          </div>
+          <div class="order-row">
+            <dt>Rider Tip</dt>
+            <dd id="tip-amount">$0.00</dd>
+          </div>
+        </dl>
+
+        <div class="order-total">
+          <span>Total</span>
+          <strong id="total">$0.00</strong>
+        </div>
+
+        <!-- Promo code -->
+        <div class="promo-code">
+          <label for="promo-code" class="visually-hidden">Promo code</label>
+          <input type="text" id="promo-code" name="promo-code" class="promo-code__input" placeholder="Promo code">
+          <button type="button" class="promo-code__btn">Apply</button>
+        </div>
+      </div>
+
+      <p class="trust-note">
+        <i class="fa-solid fa-shield-halved"></i> Encrypted payment &amp; data protection.
+      </p>
+    </aside>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="checkout-footer">
+    <div class="container">
+      <p>© 2026 Culinara Premium. All rights reserved.</p>
+    </div>
+  </footer>
+
+</body>
+<script src="../script/payment.js"></script>
+</html>

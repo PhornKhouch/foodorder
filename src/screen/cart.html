@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Your Cart — Culinara</title>
+
+  <!-- Fonts & icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- Shared styles + page styles -->
+  <link rel="stylesheet" href="../style/style.css">
+  <link rel="stylesheet" href="../style/cart.css">
+</head>
+<body>
+
+  <!-- ================= NAVBAR ================= -->
+  <header class="navbar">
+    <div class="container navbar__inner">
+      <a href="../../index.html" class="logo">Culinara</a>
+
+      <nav class="nav">
+        <a href="explore.html" class="nav__link">Menu</a>
+        <a href="../../index.html#restaurants" class="nav__link">Restaurants</a>
+        <a href="../../index.html#offers" class="nav__link">Offers</a>
+      </nav>
+
+      <div class="navbar__actions">
+        <a href="cart.html" class="icon-btn icon-btn--active cart-link" aria-label="Cart" aria-current="page">
+          <i class="fa-solid fa-cart-shopping"></i>
+          <span class="cart-bag">0</span>
+        </a>
+        <a href="account.html" class="icon-btn" aria-label="Account">
+          <i class="fa-regular fa-user"></i>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container cart">
+
+    <!-- ================= PAGE HEADER ================= -->
+    <div class="cart__head">
+      <a href="explore.html" class="back-link">
+        <i class="fa-solid fa-arrow-left"></i> Continue shopping
+      </a>
+      <h1 class="cart__title">Your Cart</h1>
+      <p class="cart__subtitle"></p>
+    </div>
+
+    <form class="cart__layout" action="payment.html">
+
+      <div class="cart__main">
+
+        <!-- ================= CART ITEMS ================= -->
+        <section class="cart-card" aria-labelledby="items-title">
+          <div class="cart-card__head">
+            <h2 id="items-title" class="cart-card__title">Order Items <span id="item-count">(0)</span></h2>
+            <button type="button" class="link-btn" id="clear-cart">
+              <i class="fa-regular fa-trash-can"></i> Clear cart
+            </button>
+          </div>
+
+          <ul class="cart-list">
+            <!-- Cart items - filled by cart.js from localStorage -->
+          </ul>
+        </section>
+
+        <!-- ================= DELIVERY ================= -->
+        <section class="cart-card" aria-labelledby="delivery-title">
+          <div class="cart-card__head">
+            <h2 id="delivery-title" class="cart-card__title">Delivery</h2>
+          </div>
+
+          <!-- Address -->
+          <div class="address">
+            <span class="address__icon"><i class="fa-solid fa-location-dot"></i></span>
+            <div class="address__text">
+              <strong>Home</strong>
+              <p>128 Riverside Avenue, Apt 4B, Downtown</p>
+            </div>
+            <a href="account.html" class="link-btn">Change</a>
+          </div>
+
+          <!-- Delivery option (radio cards, CSS only) -->
+          <fieldset class="delivery-options">
+            <legend class="cart-label">Delivery option</legend>
+
+            <label class="delivery-option">
+              <input type="radio" name="delivery" value="standard" data-price="2.99" checked>
+              <span class="delivery-option__box">
+                <i class="fa-solid fa-motorcycle"></i>
+                <strong>Standard</strong>
+                <small>30–40 min</small>
+                <span class="delivery-option__price">$2.99</span>
+              </span>
+            </label>
+
+            <label class="delivery-option">
+              <input type="radio" name="delivery" value="express" data-price="5.99">
+              <span class="delivery-option__box">
+                <i class="fa-solid fa-bolt"></i>
+                <strong>Express</strong>
+                <small>15–25 min</small>
+                <span class="delivery-option__price">$5.99</span>
+              </span>
+            </label>
+
+            <label class="delivery-option">
+              <input type="radio" name="delivery" value="pickup" data-price="0">
+              <span class="delivery-option__box">
+                <i class="fa-solid fa-bag-shopping"></i>
+                <strong>Pickup</strong>
+                <small>Ready in 20 min</small>
+                <span class="delivery-option__price">Free</span>
+              </span>
+            </label>
+          </fieldset>
+
+          <!-- Note for rider -->
+          <label for="rider-note" class="cart-label">Note for the rider</label>
+          <textarea id="rider-note" name="rider-note" class="cart-textarea" rows="2"
+                    placeholder="Gate code, landmarks, leave at door..."></textarea>
+        </section>
+      </div>
+
+      <!-- ================= ORDER SUMMARY ================= -->
+      <aside class="summary" aria-labelledby="summary-title">
+        <h2 id="summary-title" class="summary__title">Order Summary</h2>
+
+        <!-- Promo code -->
+        <label for="promo" class="cart-label">Promo code</label>
+        <div class="promo-field">
+          <i class="fa-solid fa-ticket"></i>
+          <input type="text" id="promo" name="promo" placeholder="Enter code">
+          <button type="button" class="promo-field__btn">Apply</button>
+        </div>
+
+        <!-- Tip (radio chips, CSS only) -->
+        <fieldset class="tip">
+          <legend class="cart-label">Tip your rider</legend>
+          <div class="tip__row">
+            <label class="tip__chip">
+              <input type="radio" name="tip" value="0">
+              <span>None</span>
+            </label>
+            <label class="tip__chip">
+              <input type="radio" name="tip" value="2">
+              <span>$2</span>
+            </label>
+            <label class="tip__chip">
+              <input type="radio" name="tip" value="3" checked>
+              <span>$3</span>
+            </label>
+            <label class="tip__chip">
+              <input type="radio" name="tip" value="5">
+              <span>$5</span>
+            </label>
+          </div>
+        </fieldset>
+
+        <!-- Price breakdown - filled by cart.js -->
+        <dl class="summary__rows">
+          <div class="summary__row">
+            <dt>Subtotal</dt>
+            <dd id="subtotal">$0.00</dd>
+          </div>
+          <div class="summary__row">
+            <dt>Delivery fee</dt>
+            <dd id="delivery-fee">$0.00</dd>
+          </div>
+          <div class="summary__row">
+            <dt>Service fee</dt>
+            <dd id="service-fee">$0.00</dd>
+          </div>
+          <div class="summary__row">
+            <dt>Rider tip</dt>
+            <dd id="tip-amount">$0.00</dd>
+          </div>
+        </dl>
+
+        <div class="summary__total">
+          <span>Total</span>
+          <strong id="total">$0.00</strong>
+        </div>
+
+        <button type="submit" class="btn btn--primary checkout-btn">
+          Payment <i class="fa-solid fa-arrow-right"></i>
+        </button>
+
+        <p class="summary__secure">
+          <i class="fa-solid fa-lock"></i> Secure checkout · Free cancellation within 2 min
+        </p>
+      </aside>
+    </form>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="footer">
+    <div class="container footer__grid">
+      <div class="footer__brand">
+        <a href="../../index.html" class="logo">Culinara</a>
+        <p>Premium food delivery for the modern epicurean.</p>
+      </div>
+
+      <div class="footer__col">
+        <h4>Company</h4>
+        <a href="#">About Us</a>
+        <a href="#">Partner with Us</a>
+        <a href="#">Careers</a>
+      </div>
+
+      <div class="footer__col">
+        <h4>Support</h4>
+        <a href="#">Help Center</a>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+      </div>
+
+      <div class="footer__col">
+        <h4>Download</h4>
+        <a href="#">App Store</a>
+        <a href="#">Play Store</a>
+      </div>
+    </div>
+
+    <div class="container footer__bottom">
+      <p>© 2026 Culinara Premium. All rights reserved.</p>
+    </div>
+  </footer>
+
+</body>
+<script src="../script/cart.js"></script>
+<!-- Profile dropdown in the navbar -->
+<script src="../script/user.js"></script>
+<script src="../script/navbar.js"></script>
+</html>

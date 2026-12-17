@@ -1,0 +1,463 @@
+/* =========================================================
+   Culinara — Explore page styles
+   (loaded after style.css, reuses its design tokens)
+   ========================================================= */
+
+/* ---------- Navbar tweaks for this page ---------- */
+.search--wide {
+  width: 300px;
+}
+
+.navbar .nav {
+  margin-left: auto;
+}
+
+.navbar .navbar__actions {
+  margin-left: 0;
+}
+
+/* =========================================================
+   PAGE LAYOUT
+   ========================================================= */
+.explore {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 48px;
+  align-items: start;
+  padding-top: 40px;
+  padding-bottom: 64px;
+}
+
+/* =========================================================
+   FILTERS SIDEBAR
+   ========================================================= */
+.filters {
+  position: sticky;
+  top: calc(var(--nav-h) + 24px);
+}
+
+.filters__title {
+  font-size: 1.5rem;
+  font-weight: 800;
+  line-height: 1.2;
+  margin-bottom: 24px;
+}
+
+.filter-group {
+  border: none;
+  min-width: 0;
+  margin-bottom: 24px;
+}
+
+.filter-group__label {
+  display: block;
+  margin-bottom: 12px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* Visually hide native inputs, keep them accessible */
+.chip input,
+.check input,
+.toggle input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+  pointer-events: none;
+}
+
+/* ---------- Chips (price + cuisine) ---------- */
+.chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chip span {
+  display: inline-block;
+  padding: 6px 14px;
+  border-radius: var(--pill);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #444;
+  cursor: pointer;
+  transition: background var(--transition), color var(--transition), border-color var(--transition);
+}
+
+.chip-row--price {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+}
+
+.chip--square span {
+  display: block;
+  padding: 6px 0;
+  border-radius: 10px;
+  text-align: center;
+}
+
+.chip:hover span {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.chip input:checked + span {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+.chip input:focus-visible + span {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* ---------- Checkboxes (rating) ---------- */
+.check {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+  font-size: 0.92rem;
+  color: #444;
+  cursor: pointer;
+}
+
+.check__box {
+  width: 18px;
+  height: 18px;
+  border-radius: 5px;
+  border: 1.5px solid #c9c2ba;
+  background: var(--surface);
+  display: grid;
+  place-items: center;
+  font-size: 0.65rem;
+  color: transparent;
+  transition: background var(--transition), border-color var(--transition), color var(--transition);
+}
+
+.check:hover .check__box {
+  border-color: var(--accent);
+}
+
+.check input:checked + .check__box {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+.check input:focus-visible + .check__box {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* ---------- Toggle switch (free delivery) ---------- */
+.toggle {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-top: 24px;
+  border-top: 1px solid var(--border);
+  font-size: 0.92rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.toggle__track {
+  position: relative;
+  width: 40px;
+  height: 22px;
+  border-radius: var(--pill);
+  background: #ddd6ce;
+  flex-shrink: 0;
+  transition: background var(--transition);
+}
+
+.toggle__thumb {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+  transition: transform var(--transition);
+}
+
+.toggle input:checked + .toggle__track {
+  background: var(--accent);
+}
+
+.toggle input:checked + .toggle__track .toggle__thumb {
+  transform: translateX(18px);
+}
+
+.toggle input:focus-visible + .toggle__track {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* =========================================================
+   RESULTS
+   ========================================================= */
+.results__head {
+  margin-bottom: 24px;
+}
+
+.results__title {
+  font-size: 1.75rem;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.results__subtitle {
+  color: var(--muted);
+  margin-top: 4px;
+}
+
+.food-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+}
+
+.food-grid__empty {
+  grid-column: 1 / -1;
+  padding: 48px 24px;
+  text-align: center;
+  color: var(--muted);
+  background: var(--surface);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+}
+
+/* ---------- Food card ---------- */
+.food-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.food-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+}
+
+.food-card__media {
+  position: relative;
+  overflow: hidden;
+}
+
+.food-card__media img {
+  width: 100%;
+  height: 210px;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.food-card:hover .food-card__media img {
+  transform: scale(1.05);
+}
+
+.food-card__rating {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  background: var(--surface);
+  padding: 4px 10px;
+  border-radius: 8px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  box-shadow: var(--shadow-sm);
+}
+
+.food-card__rating i {
+  color: var(--accent);
+}
+
+.food-card__time {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  background: var(--accent);
+  color: #fff;
+  padding: 4px 12px;
+  border-radius: var(--pill);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.food-card__body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 16px 18px 18px;
+}
+
+.food-card__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.food-card__top h3 {
+  font-size: 1.05rem;
+  font-weight: 800;
+}
+
+.food-card__price {
+  color: var(--muted);
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.food-card__desc {
+  margin: 4px 0 14px;
+  color: #555;
+  font-size: 0.9rem;
+}
+
+.food-card__delivery {
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+/* ---------- Pagination ---------- */
+.pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  margin-top: 40px;
+}
+
+.pagination__btn {
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+  font-size: 0.9rem;
+  font-weight: 600;
+  transition: background var(--transition), color var(--transition);
+}
+
+.pagination__btn:hover,
+.pagination__btn--active {
+  background: var(--accent);
+  color: #fff;
+}
+
+.pagination__dots {
+  padding: 0 4px;
+  color: var(--muted);
+}
+
+/* =========================================================
+   FOOTER EXTRAS
+   ========================================================= */
+.dark-store-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  width: 160px;
+  padding: 10px 16px;
+  border-radius: 10px;
+  background: var(--dark);
+  color: #fff !important;
+  font-weight: 600;
+  transition: background var(--transition);
+}
+
+.dark-store-btn:hover {
+  background: var(--accent);
+}
+
+.footer__icons {
+  display: flex;
+  gap: 16px;
+}
+
+.footer__icons a {
+  transition: color var(--transition);
+}
+
+.footer__icons a:hover {
+  color: var(--accent);
+}
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+@media (max-width: 992px) {
+  .explore {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  /* Sidebar becomes a horizontal filter panel on top */
+  .filters {
+    position: static;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0 32px;
+    padding: 24px;
+    background: var(--surface);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .filters__title {
+    grid-column: 1 / -1;
+  }
+
+  .toggle {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 640px) {
+  .filters {
+    grid-template-columns: 1fr;
+    padding: 20px;
+  }
+
+  .food-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .results__title {
+    font-size: 1.4rem;
+  }
+
+  .pagination__btn {
+    width: 34px;
+    height: 34px;
+  }
+}

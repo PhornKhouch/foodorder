@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Culinara — Fine Dining, Delivered</title>
+
+  <!-- Fonts & icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- Main stylesheet -->
+  <link rel="stylesheet" href="src/style/style.css">
+</head>
+<body>
+
+  <!-- ================= NAVBAR ================= -->
+  <header class="navbar">
+    <div class="container navbar__inner">
+      <a href="index.html" class="logo">Culinara</a>
+
+      <nav class="nav">
+        <a href="index.html" class="nav__link nav__link--active">Home</a>
+        <a href="src/screen/explore.html" class="nav__link">Restaurants</a>
+        <a href="src/screen/account.html" class="nav__link">Account</a>
+      </nav>
+
+      <div class="navbar__actions">
+        <label class="search">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input type="text" placeholder="Find food or restaurants" aria-label="Find food or restaurants">
+        </label>
+        <a href="src/screen/cart.html" class="icon-btn" aria-label="Cart">
+          <i class="fa-solid fa-cart-shopping"></i>
+        </a>
+        <a href="src/screen/account.html" class="icon-btn" aria-label="Account">
+          <i class="fa-regular fa-user"></i>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ================= HERO ================= -->
+    <section class="hero">
+      <div class="container hero__inner">
+        <div class="hero__content">
+          <h1 class="hero__title">
+            Fine Dining, <span class="text-accent">Delivered</span> to Your Door.
+          </h1>
+          <p class="hero__text">
+            Experience curated menus from the city's top chefs. We bring the luxury of a
+            restaurant to the comfort of your home within 30 minutes.
+          </p>
+
+          <form class="address-form" action="src/screen/explore.html">
+            <i class="fa-solid fa-location-dot"></i>
+            <input type="text" placeholder="Enter your delivery address" aria-label="Enter your delivery address">
+            <button type="submit" class="btn btn--primary">Find Food</button>
+          </form>
+
+          <div class="social-proof">
+            <div class="avatars">
+              <img src="https://i.pravatar.cc/80?img=1" alt="Customer avatar">
+              <img src="https://i.pravatar.cc/80?img=5" alt="Customer avatar">
+              <img src="https://i.pravatar.cc/80?img=12" alt="Customer avatar">
+            </div>
+            <p><strong>12k+</strong> Happy Gourmets in your area</p>
+          </div>
+        </div>
+
+        <div class="hero__media">
+          <img src="https://images.unsplash.com/photo-1467003909585-2f8a72700288?auto=format&fit=crop&w=800&q=80"
+               alt="Plated salmon dish" class="hero__img">
+          <div class="delivery-badge">
+            <span class="delivery-badge__icon"><i class="fa-solid fa-truck-fast"></i></span>
+            <div>
+              <small>Fast Delivery</small>
+              <strong>~24 mins</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CATEGORIES ================= -->
+    <section class="section">
+      <div class="container">
+        <div class="section__head">
+          <div>
+            <h2 class="section__title">Explore by Category</h2>
+            <p class="section__subtitle">What are you craving today?</p>
+          </div>
+        </div>
+
+        <ul class="category-list">
+          <li><a href="src/screen/explore.html" class="category category--active"><span class="category__icon"><i class="fa-solid fa-pizza-slice"></i></span>Pizza</a></li>
+          <li><a href="src/screen/explore.html" class="category"><span class="category__icon"><i class="fa-solid fa-burger"></i></span>Burgers</a></li>
+          <li><a href="src/screen/explore.html" class="category"><span class="category__icon"><i class="fa-solid fa-fish"></i></span>Sushi</a></li>
+          <li><a href="src/screen/explore.html" class="category"><span class="category__icon"><i class="fa-solid fa-bowl-food"></i></span>Ramen</a></li>
+          <li><a href="src/screen/explore.html" class="category"><span class="category__icon"><i class="fa-solid fa-bread-slice"></i></span>Bakery</a></li>
+          <li><a href="src/screen/explore.html" class="category"><span class="category__icon"><i class="fa-solid fa-ice-cream"></i></span>Desserts</a></li>
+          <li><a href="src/screen/explore.html" class="category"><span class="category__icon"><i class="fa-solid fa-mug-hot"></i></span>Coffee</a></li>
+          <li><a href="src/screen/explore.html" class="category"><span class="category__icon"><i class="fa-solid fa-leaf"></i></span>Healthy</a></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= PROMO GRID ================= -->
+    <section class="section">
+      <div class="container promo-grid">
+        <a href="src/screen/explore.html" class="promo promo--image promo--burger">
+          <span class="tag">Flash Sale</span>
+          <h3>50% OFF Your First Burger</h3>
+          <p>Try the best buns in town today.</p>
+        </a>
+
+        <a href="src/screen/explore.html" class="promo promo--image promo--healthy">
+          <h3>Healthy Choices</h3>
+          <p>Guilt-free dining.</p>
+        </a>
+
+        <div class="promo-stack">
+          <a href="src/screen/account.html" class="promo promo--gold">
+            <span class="promo__icon"><i class="fa-solid fa-star"></i></span>
+            <h3>Culinara Gold</h3>
+            <p>Free delivery for a year.</p>
+          </a>
+          <a href="src/screen/account.html" class="promo promo--referral">
+            <div class="promo__row">
+              <span class="promo__icon promo__icon--soft"><i class="fa-solid fa-gift"></i></span>
+              <span class="promo__label">Referral</span>
+            </div>
+            <h3>Give $20, Get $20</h3>
+            <p>Share the flavor with friends.</p>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= TOP RATED RESTAURANTS ================= -->
+    <section class="section">
+      <div class="container">
+        <div class="section__head">
+          <h2 class="section__title">Top Rated Restaurants</h2>
+          <div class="arrows">
+            <button class="arrow-btn" type="button" aria-label="Previous"><i class="fa-solid fa-chevron-left"></i></button>
+            <button class="arrow-btn" type="button" aria-label="Next"><i class="fa-solid fa-chevron-right"></i></button>
+          </div>
+        </div>
+
+        <div class="card-grid">
+          <article class="restaurant-card">
+            <div class="restaurant-card__media">
+              <img src="https://images.unsplash.com/photo-1551183053-bf91a1d81141?auto=format&fit=crop&w=600&q=80" alt="Pasta at Bella Vita Italian">
+              <span class="rating"><i class="fa-solid fa-star"></i> 4.8</span>
+            </div>
+            <div class="restaurant-card__body">
+              <div class="restaurant-card__top">
+                <h3>Bella Vita Italian</h3>
+                <span class="price">$$$</span>
+              </div>
+              <p class="cuisine">Italian • Pizza • Pasta</p>
+              <div class="restaurant-card__meta">
+                <span><i class="fa-regular fa-clock"></i> 25-35 min</span>
+                <span><i class="fa-solid fa-person-biking"></i> Free</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="restaurant-card">
+            <div class="restaurant-card__media">
+              <img src="https://images.unsplash.com/photo-1579871494447-9811cf80d66c?auto=format&fit=crop&w=600&q=80" alt="Sushi platter at Sakura Zen Sushi">
+              <span class="rating"><i class="fa-solid fa-star"></i> 4.9</span>
+            </div>
+            <div class="restaurant-card__body">
+              <div class="restaurant-card__top">
+                <h3>Sakura Zen Sushi</h3>
+                <span class="price">$$$</span>
+              </div>
+              <p class="cuisine">Japanese • Sushi • Ramen</p>
+              <div class="restaurant-card__meta">
+                <span><i class="fa-regular fa-clock"></i> 30-40 min</span>
+                <span><i class="fa-solid fa-person-biking"></i> $2.99</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="restaurant-card">
+            <div class="restaurant-card__media">
+              <img src="https://images.unsplash.com/photo-1546964124-0cce460f38ef?auto=format&fit=crop&w=600&q=80" alt="Grilled steak at The Prime Cut">
+              <span class="rating"><i class="fa-solid fa-star"></i> 4.7</span>
+            </div>
+            <div class="restaurant-card__body">
+              <div class="restaurant-card__top">
+                <h3>The Prime Cut</h3>
+                <span class="price">$$$$</span>
+              </div>
+              <p class="cuisine">Steakhouse • Grill • American</p>
+              <div class="restaurant-card__meta">
+                <span><i class="fa-regular fa-clock"></i> 40-50 min</span>
+                <span><i class="fa-solid fa-person-biking"></i> Free</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= TESTIMONIALS ================= -->
+    <section class="section">
+      <div class="container">
+        <h2 class="section__title section__title--center">What Our Customers Say</h2>
+
+        <div class="card-grid">
+          <article class="testimonial-card">
+            <i class="fa-solid fa-quote-right testimonial-card__quote"></i>
+            <div class="testimonial-card__head">
+              <img src="https://i.pravatar.cc/80?img=47" alt="Sarah J.">
+              <div>
+                <h4>Sarah J.</h4>
+                <span>Tech Executive</span>
+              </div>
+            </div>
+            <p>"Culinara has completely changed my weekday dinners. The quality of food is exactly what you'd expect at a high-end restaurant, but delivered to my couch."</p>
+          </article>
+
+          <article class="testimonial-card">
+            <i class="fa-solid fa-quote-right testimonial-card__quote"></i>
+            <div class="testimonial-card__head">
+              <img src="https://i.pravatar.cc/80?img=33" alt="Michael R.">
+              <div>
+                <h4>Michael R.</h4>
+                <span>Food Critic</span>
+              </div>
+            </div>
+            <p>"I'm impressed by the delivery times. Usually, premium food suffers during transit, but Culinara's packaging and speed keep everything perfect."</p>
+          </article>
+
+          <article class="testimonial-card">
+            <i class="fa-solid fa-quote-right testimonial-card__quote"></i>
+            <div class="testimonial-card__head">
+              <img src="https://i.pravatar.cc/80?img=44" alt="Elena V.">
+              <div>
+                <h4>Elena V.</h4>
+                <span>Interior Designer</span>
+              </div>
+            </div>
+            <p>"The user interface is so clean and easy to use. Finding my favorite artisan pizza takes literally two taps. Best service in the city!"</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= APP DOWNLOAD ================= -->
+    <section class="section">
+      <div class="container">
+        <div class="app-section">
+          <div class="app-section__content">
+            <h2>Download the <span class="text-accent">Culinara</span> App</h2>
+            <p>Get the full premium experience with exclusive mobile-only offers and live dish tracking.</p>
+            <div class="store-buttons">
+              <a href="#" class="store-btn">
+                <i class="fa-brands fa-apple"></i>
+                <span><small>Download on the</small>App Store</span>
+              </a>
+              <a href="#" class="store-btn">
+                <i class="fa-brands fa-google-play"></i>
+                <span><small>Get it on</small>Google Play</span>
+              </a>
+            </div>
+          </div>
+          <img src="https://images.unsplash.com/photo-1556742502-ec7c0e9f34b1?auto=format&fit=crop&w=600&q=80"
+               alt="Paying for an order with a phone" class="app-section__img">
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="footer">
+    <div class="container footer__grid">
+      <div class="footer__brand">
+        <a href="index.html" class="logo">Culinara</a>
+        <p>Elevating your home dining experience with premium local flavors and lightning speed.</p>
+        <div class="socials">
+          <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" aria-label="X"><i class="fa-brands fa-x-twitter"></i></a>
+          <a href="#" aria-label="Share"><i class="fa-solid fa-share-nodes"></i></a>
+        </div>
+      </div>
+
+      <div class="footer__col">
+        <h4>Company</h4>
+        <a href="#">About Us</a>
+        <a href="#">Partner with Us</a>
+        <a href="#">Careers</a>
+        <a href="#">Press Kit</a>
+      </div>
+
+      <div class="footer__col">
+        <h4>Support</h4>
+        <a href="#">Help Center</a>
+        <a href="#">Terms of Service</a>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Refund Policy</a>
+      </div>
+
+      <div class="footer__col">
+        <h4>Install App</h4>
+        <a href="#">App Store</a>
+        <a href="#">Play Store</a>
+      </div>
+    </div>
+
+    <div class="container footer__bottom">
+      <p>© 2026 Culinara Premium. All rights reserved.</p>
+      <p><i class="fa-solid fa-globe"></i> English (US) &nbsp;·&nbsp; USD</p>
+    </div>
+  </footer>
+
+  <!-- ================= FLOATING CART ================= -->
+  <a href="src/screen/cart.html" class="floating-cart">
+    <i class="fa-solid fa-cart-shopping"></i>
+    <span>
+      <strong>Your Cart</strong>
+      <small>3 Items • $43.50</small>
+    </span>
+  </a>
+
+</body>
+<!-- Profile dropdown in the navbar -->
+<script src="src/script/user.js"></script>
+<script src="src/script/navbar.js"></script>
+</html>

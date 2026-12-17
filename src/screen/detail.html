@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Truffle Wagyu Burger — Culinara</title>
+
+  <!-- Fonts & icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- Shared styles + page styles -->
+  <link rel="stylesheet" href="../style/style.css">
+  <link rel="stylesheet" href="../style/detail.css">
+</head>
+<body>
+
+  <!-- ================= NAVBAR ================= -->
+  <header class="navbar">
+    <div class="container navbar__inner">
+      <a href="../../index.html" class="logo">Culinara</a>
+
+      <nav class="nav">
+        <a href="explore.html" class="nav__link nav__link--active">Menu</a>
+        <a href="../../index.html#restaurants" class="nav__link">Restaurants</a>
+        <a href="../../index.html#offers" class="nav__link">Offers</a>
+      </nav>
+
+      <div class="navbar__actions">
+        <a href="cart.html" class="icon-btn cart-link" aria-label="Cart">
+          <i class="fa-solid fa-cart-shopping"></i>
+          <span class="cart-bag">0</span>
+        </a>
+        <a href="account.html" class="icon-btn" aria-label="Account">
+          <i class="fa-regular fa-user"></i>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ================= PRODUCT DETAIL ================= -->
+    <section class="container detail">
+
+      <!-- Image -->
+      <div class="detail__media">
+        <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=900&q=80"
+             alt="Truffle Wagyu Burger" class="detail__img">
+
+        <!-- Favorite toggle (checkbox, CSS only) -->
+        <label class="fav-btn" aria-label="Add to favorites">
+          <input type="checkbox" name="favorite">
+          <i class="fa-regular fa-heart fav-btn__off"></i>
+          <i class="fa-solid fa-heart fav-btn__on"></i>
+        </label>
+      </div>
+
+      <!-- Info + options -->
+      <form class="detail__info" action="cart.html">
+        <div class="detail__head">
+          <h1 class="detail__title">Truffle Wagyu Burger</h1>
+          <span class="detail__price">$24.00</span>
+        </div>
+        <p class="detail__desc">
+          Premium wagyu beef patty, black truffle aioli, aged cheddar, and wild arugula on a toasted brioche bun.
+        </p>
+
+        <!-- Option groups (radio / checkbox) - filled by detail.js -->
+        <div id="option-list"></div>
+
+        <!-- Special instructions -->
+        <div class="option-group">
+          <label for="instructions" class="option-group__title">Special Instructions</label>
+          <textarea id="instructions" name="instructions" class="instructions"
+                    rows="3" placeholder="Allergy notes, specific requests..."></textarea>
+        </div>
+
+        <!-- Quantity + add to cart -->
+        <div class="detail__actions">
+          <div class="qty" aria-label="Quantity">
+            <button type="button" class="qty__btn" aria-label="Decrease quantity">−</button>
+            <span class="qty__value">1</span>
+            <button type="button" class="qty__btn" aria-label="Increase quantity">+</button>
+          </div>
+          <button type="submit" class="btn btn--primary add-cart-btn">Add to Cart — $24.00</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- ================= FREQUENTLY ORDERED TOGETHER ================= -->
+    <section class="section">
+      <div class="container">
+        <h2 class="section__title related__title">Frequently Ordered Together</h2>
+
+        <div class="related-grid">
+          <!-- Related cards - filled by detail.js -->
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="footer">
+    <div class="container footer__grid">
+      <div class="footer__brand">
+        <a href="../../index.html" class="logo">Culinara</a>
+        <p>Premium food delivery for the modern epicurean.</p>
+      </div>
+
+      <div class="footer__col">
+        <h4>Company</h4>
+        <a href="#">About Us</a>
+        <a href="#">Partner with Us</a>
+        <a href="#">Careers</a>
+      </div>
+
+      <div class="footer__col">
+        <h4>Support</h4>
+        <a href="#">Help Center</a>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+      </div>
+
+      <div class="footer__col">
+        <h4>Download</h4>
+        <a href="#">App Store</a>
+        <a href="#">Play Store</a>
+      </div>
+    </div>
+
+    <div class="container footer__bottom">
+      <p>© 2026 Culinara Premium. All rights reserved.</p>
+    </div>
+  </footer>
+
+</body>
+<script src="../script/data.js"></script>
+<script src="../script/detail.js"></script>
+<!-- Profile dropdown in the navbar -->
+<script src="../script/user.js"></script>
+<script src="../script/navbar.js"></script>
+</html>

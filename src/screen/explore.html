@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Explore Restaurants — Culinara</title>
+
+  <!-- Fonts & icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- Shared styles + page styles -->
+  <link rel="stylesheet" href="../style/style.css">
+  <link rel="stylesheet" href="../style/explore.css">
+</head>
+<body>
+
+  <!-- ================= NAVBAR ================= -->
+  <header class="navbar">
+    <div class="container navbar__inner">
+      <a href="../../index.html" class="logo">Culinara</a>
+
+      <label class="search search--wide">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input type="search" id="search-input" placeholder="Search for restaurants or dishes..." aria-label="Search for restaurants or dishes">
+      </label>
+
+      <nav class="nav">
+        <a href="explore.html" class="nav__link nav__link--active">Restaurants</a>
+        <a href="../../index.html#offers" class="nav__link">Offers</a>
+        <a href="#" class="nav__link">Help</a>
+      </nav>
+
+      <div class="navbar__actions">
+        <a href="cart.html" class="icon-btn" aria-label="Cart">
+          <i class="fa-solid fa-cart-shopping"></i>
+        </a>
+        <a href="account.html" class="icon-btn" aria-label="Account">
+          <i class="fa-regular fa-user"></i>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container explore">
+
+    <!-- ================= FILTERS SIDEBAR ================= -->
+    <aside class="filters" aria-label="Filters">
+      <h2 class="filters__title">Filters</h2>
+
+      <!-- Price range (radio chips: one active at a time, CSS only) -->
+      <fieldset class="filter-group">
+        <legend class="filter-group__label">Price Range</legend>
+        <div class="chip-row chip-row--price">
+          <label class="chip chip--square">
+            <input type="radio" name="price" value="1">
+            <span>$</span>
+          </label>
+          <label class="chip chip--square">
+            <input type="radio" name="price" value="2" checked>
+            <span>$$</span>
+          </label>
+          <label class="chip chip--square">
+            <input type="radio" name="price" value="3">
+            <span>$$$</span>
+          </label>
+          <label class="chip chip--square">
+            <input type="radio" name="price" value="4">
+            <span>$$$$</span>
+          </label>
+        </div>
+      </fieldset>
+
+      <!-- Rating -->
+      <fieldset class="filter-group">
+        <legend class="filter-group__label">Rating</legend>
+        <label class="check">
+          <input type="checkbox" name="rating" value="4.5">
+          <span class="check__box"><i class="fa-solid fa-check"></i></span>
+          4.5+ Stars
+        </label>
+        <label class="check">
+          <input type="checkbox" name="rating" value="4.0" checked>
+          <span class="check__box"><i class="fa-solid fa-check"></i></span>
+          4.0+ Stars
+        </label>
+        <label class="check">
+          <input type="checkbox" name="rating" value="3.5">
+          <span class="check__box"><i class="fa-solid fa-check"></i></span>
+          3.5+ Stars
+        </label>
+      </fieldset>
+
+      <!-- Cuisine categories -->
+      <fieldset class="filter-group">
+        <legend class="filter-group__label">Cuisine Categories</legend>
+        <div class="chip-row" id="category-list"></div>
+      </fieldset>
+
+      <!-- Free delivery toggle -->
+      <label class="toggle">
+        <input type="checkbox" name="free-delivery">
+        <span class="toggle__track"><span class="toggle__thumb"></span></span>
+        Free Delivery
+      </label>
+    </aside>
+
+    <!-- ================= RESULTS ================= -->
+    <section class="results" aria-labelledby="results-title">
+      <div class="results__head">
+        <h1 id="results-title" class="results__title">Featured Restaurants</h1>
+        <p class="results__subtitle">Discover 128 top-rated spots near you</p>
+      </div>
+
+      <div class="food-grid">
+
+      </div>
+
+      <!-- Pagination -->
+      <nav class="pagination" aria-label="Pagination">
+        <a href="#" class="pagination__btn" aria-label="Previous page"><i class="fa-solid fa-chevron-left"></i></a>
+        <a href="#" class="pagination__btn pagination__btn--active" aria-current="page">1</a>
+        <a href="#" class="pagination__btn">2</a>
+        <a href="#" class="pagination__btn">3</a>
+        <span class="pagination__dots">…</span>
+        <a href="#" class="pagination__btn">12</a>
+        <a href="#" class="pagination__btn" aria-label="Next page"><i class="fa-solid fa-chevron-right"></i></a>
+      </nav>
+    </section>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="footer">
+    <div class="container footer__grid">
+      <div class="footer__brand">
+        <a href="../../index.html" class="logo">Culinara</a>
+        <p>Premium food delivery service connecting urban professionals with the city's finest dining experiences.</p>
+      </div>
+
+      <div class="footer__col">
+        <h4>Company</h4>
+        <a href="#">About Us</a>
+        <a href="#">Partner with Us</a>
+        <a href="#">Careers</a>
+      </div>
+
+      <div class="footer__col">
+        <h4>Legal</h4>
+        <a href="#">Terms of Service</a>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Cookie Policy</a>
+      </div>
+
+      <div class="footer__col">
+        <h4>Download</h4>
+        <a href="#" class="dark-store-btn"><i class="fa-brands fa-apple"></i> App Store</a>
+        <a href="#" class="dark-store-btn"><i class="fa-brands fa-google-play"></i> Play Store</a>
+      </div>
+    </div>
+
+    <div class="container footer__bottom">
+      <p>© 2026 Culinara Premium. All rights reserved.</p>
+      <div class="footer__icons">
+        <a href="#" aria-label="Language"><i class="fa-solid fa-globe"></i></a>
+        <a href="#" aria-label="Share"><i class="fa-solid fa-share-nodes"></i></a>
+        <a href="#" aria-label="Help"><i class="fa-regular fa-circle-question"></i></a>
+      </div>
+    </div>
+  </footer>
+
+</body>
+<script src="../script/data.js"></script>
+<script src="../script/explore.js"></script>
+<script>
+    // First render uses the filters already selected in the sidebar
+    window.onload = () => ApplyFilters();
+</script>
+<!-- Profile dropdown in the navbar -->
+<script src="../script/user.js"></script>
+<script src="../script/navbar.js"></script>
+</html>
